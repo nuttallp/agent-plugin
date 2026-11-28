@@ -1,8 +1,8 @@
 {
   "name": "clypmint-editing",
   "displayName": "Clypmint Editing",
-  "version": "1.0.0",
-  "description": "Edit existing Clypmint video projects: correct captions, cut footage by words, adjust text and framing, preview, download and undo. No synthetic video, image or audio generation.",
+  "version": "1.1.0",
+  "description": "Edit your Clypmint videos in Claude. Correct captions, trim footage by words, change text and framing, preview edits, and restore earlier versions.",
   "author": {
     "name": "Clypmint",
     "url": "https://clypmint.com"
