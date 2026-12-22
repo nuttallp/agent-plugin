@@ -1,8 +1,8 @@
 {
   "name": "clypmint",
-  "displayName": "Clypmint",
-  "version": "1.7.0",
-  "description": "Edit footage, add captions, clip podcasts into Shorts and create videos from scripts. Review playable results and revise the selected output in the same project.",
+  "displayName": "Clypmint: AI Video Editor",
+  "version": "1.8.0",
+  "description": "Edit your own videos by chatting. Cuts, captions, titles, b-roll, podcast clips for Reels, TikTok and Shorts, ads with three hooks, edits in the style of a reference video, and faceless videos from a script. Watch the result, change anything, undo any change.",
   "author": {
     "name": "Clypmint",
     "url": "https://clypmint.com"

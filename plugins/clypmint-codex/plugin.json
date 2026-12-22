@@ -1,6 +1,6 @@
 {
   "name": "clypmint",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Edit footage, clip podcasts and create videos from scripts with playable previews and focused revisions.",
   "author": { "name": "Clypmint", "email": "parker@clypmint.com", "url": "https://clypmint.com" },
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
@@ -25,7 +25,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Clypmint",
+        "displayName": "Clypmint: AI Video Editor",
         "shortDescription": "Edit videos with your AI",
         "longDescription": "Turn your footage or approved script into a video. Review playable results, fix captions, revise a selected clip and continue the same project in Clypmint Studio. Existing account rights and usage limits apply.",
         "developerName": "Clypmint",
@@ -39,9 +39,9 @@
         "composerIcon": "./assets/composer-icon.png",
         "brandColorDark": "#FFFFFF",
         "defaultPrompt": [
-          "Edit my video, then help me revise it.",
-          "Make a video from my approved script.",
-          "Clip the 3 best moments about a topic from my podcast."
+          "Cut the pauses in my video and add captions.",
+          "Make my new video look like this other video.",
+          "Add a title that says Three Rules at the start of my video."
         ],
         "capabilities": [
           "Edit footage and captions",

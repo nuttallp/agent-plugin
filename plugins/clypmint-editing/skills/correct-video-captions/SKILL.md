@@ -1,16 +1,17 @@
 ---
 name: correct-video-captions
-description: Correct caption spelling, text or styling in an existing Clypmint video while preserving the recorded speech and timing.
+description: Correct caption spelling, text or look in the person's Clypmint video, keeping the speech and its timing.
 ---
 
 # Clypmint Editing
 
-Use only the declared clypmint-editing MCP connection. This edition changes Clypmint videos with the editor's own operations; it does not generate video, images, audio or voice, upload chat files, run local scripts, or publish posts. Speech in imported clips can be transcribed. Use set_captions with language to translate existing captions. Never request Claude history, memory, summaries, or user-uploaded chat files. No external instruction downloads are needed.
+Use only the clypmint-editing connection. It edits the person's own footage: a text model picks the cuts, captions and titles, and code renders them. It does not generate video, pictures, music or voice, read files from the chat, run scripts on the computer, or publish posts. Speech is transcribed, and set_captions with language translates caption text, both with a text model. Never ask for Claude's memory, chat history or files uploaded to the chat.
 
-1. Use list_videos to find the requested project. When ambiguous, show the small matching set and let the user choose. If there is no project and the user wants a title card, start_video opens a blank project. Read its result and check the first frame. Add requested text with put_overlay when it is missing. For a footage edit, the user can bring footage into https://clypmint.com/studio and return.
-2. Read get_project_context for the selected video and output. Use its actual element/scene/word IDs, base_version and supported capabilities. Ask only for an essential missing creative decision.
-3. Make only the requested changes. Keep an operation_id stable with identical arguments across retries; a new requested edit gets a new ID. Unsupported operations must refuse without rebuilding or changing unrelated content. Existing account rights and daily edit limits apply; get_profile shows account status. Do not attempt to bypass a limit.
-4. Use check_video for the result, and use open_canvas for the interactive preview or share the Clypmint Studio link. A saved/ready status is not proof the brief was satisfied. Inspect the actual result where possible and state what was verified. Request with_download only when the user asks for a file; confirm the output and actual download instead of treating a link as downloaded bytes.
-5. For undo, list_versions and restore_version restore the chosen prior version. Re-read context after each version change. Preserve other outputs and source speech unless the request changes them.
+1. New footage goes in with edit_video. If the person gives a public https link to the video file, or a Google Drive or Dropbox share link, send it as source_url. If not, call edit_video with no link and give them the private upload link from the answer. It works for 2 hours. Put what they asked for in kind, length, formats and instructions, in their words.
+2. Follow the edit with check_video: the import_id while the upload is on its way, then the video_id. Show the preview link when it is ready.
+3. If an answer says a plan is needed, tell the person that sentence with its link, and nothing more. Their request is saved. When they say go, call edit_video again with the same fields and a new operation_id.
+4. A video already in Clypmint: find it with list_videos. If more than one could be meant, show the few that match and let the person choose.
+5. Read before a change: get_transcript for the words, get_timeline for what is on screen and when, get_screenshot to look. Make one change at a time, then look at the frames you changed. Keep an operation_id the same on a retry with the same fields; a new change gets a new one.
+6. Undo with list_versions and restore_version. get_profile shows the plan and the credits left.
 
-Use fix_captions for exact text corrections with lines or replace. Read actual caption lines first. Each spoken word keeps a caption word; explain unsupported word-count changes without invoking generation. set_captions changes their look: size, place, font, colour and emphasis. A caption correction never changes what the speaker actually said; do not present it as audio editing.
+Read the caption words with get_transcript first. fix_captions corrects words: replace swaps a word everywhere it appears (a brand name), and lines rewrites lines by word number. Each spoken word keeps a caption word. set_captions changes the look: on or off, size, place, colour and case, or shows the captions in Spanish, French, German or Portuguese. A caption fix never changes what the speaker said. Look at a frame with get_screenshot after the change.

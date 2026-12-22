@@ -1,22 +1,27 @@
 # Clypmint Editing
 
-Directory edition for Clypmint videos. It connects to `https://clypmint.com/mcp/claude-editing` with OAuth and includes three local, reviewed skills. It changes footage, captions, text, graphics and framing with the editor's own operations, and can start a blank video. Export renders the saved project. It does not generate video, images, audio or voice, read files from Claude, post to social accounts or run anything on your computer. Speech in imported clips can be transcribed, and existing captions can be translated.
+Directory edition for Clypmint. It connects to `https://clypmint.com/mcp/claude-editing` with OAuth and includes three local, reviewed skills. It edits your own footage: send a public link to the video, or use the private upload link it gives. A text model picks the cuts, captions and titles, and code renders them. Then you can change captions, text, graphics, sound and framing. Export renders the saved project. It does not generate video, pictures, music or voice, read files from Claude, post to social accounts or run anything on your computer. Speech is transcribed, and captions can be translated, both with a text model.
 
 ## Setup
 
-In Claude Code 2.1.275 or later, run `/plugin install clypmint-editing --marketplace nuttallp/agent-plugin`.
+In Claude Code:
 
-Install this directory in a compatible Claude plugin host, or add the endpoint as a custom connector where permitted. Sign in to your Clypmint account. Start a blank video from Claude, or bring footage into Clypmint Studio first. Custom connection alone does not install packaged skills. Availability in this public repository does not mean Anthropic has approved or published a directory listing.
+```
+/plugin marketplace add nuttallp/agent-plugin
+/plugin install clypmint-editing@clypmint
+```
+
+Or install this directory in another compatible Claude plugin host, or add the endpoint as a custom connector where permitted. Sign in to your Clypmint account, then ask Claude to edit your video. Custom connection alone does not install packaged skills. Availability in this public repository does not mean Anthropic has approved or published a directory listing.
 
 ## Examples
 
-- Start a blank vertical Clypmint video with a 5-second title card that says "Open today" in white on black, then show me a frame.
-- Show my latest Clypmint video and tell me what is in it, scene by scene.
-- In my latest Clypmint video, fix the spelling of the brand name in the captions and show me the frame.
-- Make this supported Clypmint project square with nothing cropped, then show me a frame.
+- Edit my video with Clypmint: cut the pauses, add captions, and make it vertical and under a minute.
+- In my new Clypmint video, spell the brand name as Clypmint in the captions, then show me a frame.
+- Add the title "Open today" to the first 3 seconds of my latest Clypmint video, then show me that frame.
+- Make my latest Clypmint video square with nothing cut off, then give me a download link.
 
 ## Data and limits
 
-The declared MCP server receives selected project IDs and edit arguments, and returns account-owned project content. It does not receive Claude history or host-uploaded files. Project data follows the normal Clypmint retention policy. Disconnect the connector to end access; delete project data in Clypmint under the privacy policy. Available edits depend on the project and its editor version. Existing account rights and usage limits apply. No payment or purchase tool is provided.
+The server receives the footage you send by link or upload link, the video IDs and what you ask for, and returns your own project data. It does not receive Claude chat history, memories or files uploaded to the chat. Project data follows the normal Clypmint retention policy. Disconnect the connector to end access; delete project data in Clypmint under the privacy policy. Editing needs a Clypmint plan, and edits use its credits. No payment or purchase tool is provided.
 
 Support: parker@clypmint.com. Privacy: https://clypmint.com/legal/privacy. Terms: https://clypmint.com/legal/terms.
