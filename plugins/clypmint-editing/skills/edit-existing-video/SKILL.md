@@ -1,16 +1,17 @@
 ---
 name: edit-existing-video
-description: "Edit an existing Clypmint project: make exact cuts, text, graphic layout and framing changes, then preview or undo the selected output."
+description: Edit the person's own video with Clypmint: bring the footage in by link or upload link, then cut, add titles, graphics and music, preview and undo.
 ---
 
 # Clypmint Editing
 
-Use only the declared clypmint-editing MCP connection. This edition changes Clypmint videos with the editor's own operations; it does not generate video, images, audio or voice, upload chat files, run local scripts, or publish posts. Speech in imported clips can be transcribed. Use set_captions with language to translate existing captions. Never request Claude history, memory, summaries, or user-uploaded chat files. No external instruction downloads are needed.
+Use only the clypmint-editing connection. It edits the person's own footage: a text model picks the cuts, captions and titles, and code renders them. It does not generate video, pictures, music or voice, read files from the chat, run scripts on the computer, or publish posts. Speech is transcribed, and set_captions with language translates caption text, both with a text model. Never ask for Claude's memory, chat history or files uploaded to the chat.
 
-1. Use list_videos to find the requested project. When ambiguous, show the small matching set and let the user choose. If there is no project and the user wants a title card, start_video opens a blank project. Read its result and check the first frame. Add requested text with put_overlay when it is missing. For a footage edit, the user can bring footage into https://clypmint.com/studio and return.
-2. Read get_project_context for the selected video and output. Use its actual element/scene/word IDs, base_version and supported capabilities. Ask only for an essential missing creative decision.
-3. Make only the requested changes. Keep an operation_id stable with identical arguments across retries; a new requested edit gets a new ID. Unsupported operations must refuse without rebuilding or changing unrelated content. Existing account rights and daily edit limits apply; get_profile shows account status. Do not attempt to bypass a limit.
-4. Use check_video for the result, and use open_canvas for the interactive preview or share the Clypmint Studio link. A saved/ready status is not proof the brief was satisfied. Inspect the actual result where possible and state what was verified. Request with_download only when the user asks for a file; confirm the output and actual download instead of treating a link as downloaded bytes.
-5. For undo, list_versions and restore_version restore the chosen prior version. Re-read context after each version change. Preserve other outputs and source speech unless the request changes them.
+1. New footage goes in with edit_video. If the person gives a public https link to the video file, or a Google Drive or Dropbox share link, send it as source_url. If not, call edit_video with no link and give them the private upload link from the answer. It works for 2 hours. Put what they asked for in kind, length, formats and instructions, in their words.
+2. Follow the edit with check_video: the import_id while the upload is on its way, then the video_id. Show the preview link when it is ready.
+3. If an answer says a plan is needed, tell the person that sentence with its link, and nothing more. Their request is saved. When they say go, call edit_video again with the same fields and a new operation_id.
+4. A video already in Clypmint: find it with list_videos. If more than one could be meant, show the few that match and let the person choose.
+5. Read before a change: get_transcript for the words, get_timeline for what is on screen and when, get_screenshot to look. Make one change at a time, then look at the frames you changed. Keep an operation_id the same on a retry with the same fields; a new change gets a new one.
+6. Undo with list_versions and restore_version. get_profile shows the plan and the credits left.
 
-Read get_basic_info, get_timeline and get_transcript, and look with get_screenshot before and after a change. Use cut only for requested footage removal, explaining the selected seconds or words. delete_layer removes a graphic or overlay while preserving speech; update_layer changes its timing, place or content. put_overlay uses existing project assets or user-approved text, never a new synthetic image. write_graphic draws a graphic you author, as a scene, Lottie or one HTML scene. Do not remove footage when the request is only to hide an overlay.
+Use cut only when they ask to take something out, and say which seconds or words went. put_overlay places text, or a picture or clip they brought in with import_media from a public link. write_graphic adds a motion graphic you write as a scene, HTML or Lottie; Clypmint's editor puts it in, and that uses plan credits. set_audio adds or takes out one of Clypmint's library songs and mixes the sound. apply_document changes the project document directly; read it with get_project first.

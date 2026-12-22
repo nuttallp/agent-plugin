@@ -1,6 +1,6 @@
 # Clypmint for Claude
 
-Create and edit videos through conversation. Claude develops the idea, script and changes; Clypmint shows editing styles, progress and playable results. The same project remains editable in Clypmint Studio.
+Edit videos by talking to Claude. Send your own footage and say what you want: cuts, captions, titles, b-roll, a podcast cut into clips, or an edit in the style of a reference video. No footage? Make a faceless video from an idea or a script. Clypmint holds the project and renders it, Claude makes the changes you ask for, and the same project opens in Clypmint Studio.
 
 ## Install in Claude Code
 
@@ -17,9 +17,11 @@ claude mcp add --transport http clypmint https://clypmint.com/mcp
 
 The plugin includes a Node.js 18+ upload helper for a local video you explicitly select. It uses the private upload link returned by Clypmint; it does not read saved credentials.
 
-## Connect in Claude
+## Install in Claude on the web and desktop
 
-Open **Customize → Connectors → Add custom connector** and enter `https://clypmint.com/mcp`. Sign in to your Clypmint account. Existing connections can discover new tools using **More options → Refresh tools list**. Refreshing tools does not grant new publishing permissions.
+Open **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `nuttallp/agent-plugin`, then add Clypmint and sign in to your Clypmint account. This brings the skills and the connection together.
+
+For the connection alone, open **Customize → Connectors → Add custom connector** and enter `https://clypmint.com/mcp`. Existing connections can discover new tools using **More options → Refresh tools list**. Refreshing tools does not grant new publishing permissions.
 
 This repository is the Clypmint-authored integration. Directory submission and Anthropic verification are separate processes; this README does not claim directory approval.
 
@@ -31,13 +33,14 @@ This repository is the Clypmint-authored integration. Directory submission and A
 - “Plan a month of faceless videos about budgeting for nurses. Show the scripts and credit quote before making anything.”
 - “Clip this podcast into vertical shorts.”
 - “Make this an ad with 3 hooks, vertical and square.”
+- “Edit my video the way this one is edited: <link>.”
 - “Fix the brand name in the captions, and remember how it is spelled.”
 - “Make the opening of my latest video faster.” · “Undo that.”
 - “How many credits do I have left?”
 
-The plugin ships three recipe skills beside the main one: `month-of-faceless-posts`, `clip-podcast-into-shorts` and `ad-with-three-hooks`. Every tool that spends says its credit cost and accepts `dry_run: true` to price a request first.
+Seven skills come with it. `clypmint-video-editing` is the main one, and `canvas-editing` changes a video step by step. `clip-podcast-into-shorts`, `ad-with-three-hooks` and `month-of-faceless-posts` are recipes. `copy-reference` edits your footage the way a reference video is edited. `post-trial-reels` posts Instagram trial reels.
 
-Claude asks for missing decisions in the conversation. Clypmint’s cards show previews and results. Supported footage uses an attachment or a private upload page. Exact-script creation supports 15, 30 and 60 seconds. Shared image/audio transfer depends on host file support; the current direct import accepts OpenAI-provided files up to 32 MiB. It does not access an entire conversation or asset library automatically.
+Claude asks for a decision only when it changes the result. Footage goes in by a public link or a private upload page that works for 2 hours. Where a tool lists `dry_run`, it checks a request before anything starts. The plugin does not read your whole conversation or your files on its own.
 
 ## Scheduling and recurring work
 

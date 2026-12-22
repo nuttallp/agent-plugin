@@ -1,6 +1,6 @@
 # Clypmint Agent Plugin
 
-Edit videos by chatting: cuts, captions, styles, podcast clips and revisions, in ChatGPT, Claude, Claude Code and Codex. Install one plugin to get the Clypmint connection and all five agent skills. Develop the brief in chat, preview the result, ask for changes, and continue the same project in [Clypmint Studio](https://clypmint.com/studio).
+Edit videos by chatting: cuts, captions, styles, podcast clips and changes, in ChatGPT, Claude, Claude Code and Codex. One plugin gives your assistant the Clypmint connection and the skills that tell it how to use it. Say what you want, watch the result, ask for changes, and open the same project in [Clypmint Studio](https://clypmint.com/studio).
 
 [![Package validation](https://github.com/nuttallp/agent-plugin/actions/workflows/package.yml/badge.svg)](https://github.com/nuttallp/agent-plugin/actions/workflows/package.yml) [![Security checks](https://github.com/nuttallp/agent-plugin/actions/workflows/repository-security.yml/badge.svg)](https://github.com/nuttallp/agent-plugin/actions/workflows/repository-security.yml)
 
@@ -15,6 +15,10 @@ Edit videos by chatting: cuts, captions, styles, podcast clips and revisions, in
 
 Use `/mcp` to sign in to your Clypmint account, then start a new session.
 
+### Claude on the web and desktop
+
+Open **Customize → Plugins → Add → Add marketplace → Add from a repository**, enter `nuttallp/agent-plugin`, then add Clypmint and sign in to your Clypmint account.
+
 ### Codex and ChatGPT Work on desktop
 
 ```sh
@@ -24,15 +28,15 @@ codex plugin add clypmint@clypmint
 
 Enable Clypmint in the desktop Plugins page, complete account sign-in, and start a new chat. No separate skill installation is needed. Git marketplace support depends on the host surface; these commands run on your computer, not in a browser-only conversation.
 
-### ChatGPT and Claude in the browser
+### ChatGPT in the browser, or only the connection
 
 Use [Clypmint setup](https://clypmint.com/integrations) for your host. The hosted endpoint is `https://clypmint.com/mcp` and uses your Clypmint account's OAuth connection.
 
-A **full plugin** bundles tools and skills. A **custom MCP connection** exposes tools but does not automatically install skills from GitHub. For OpenAI distribution, Clypmint's server supplies the five skills during the developer portal's Scan Tools step; installed plugins receive the reviewed version. Claude distributes the skills and MCP connection together through the Git-hosted plugin bundle. Public directory review and publication are separate from this repository's availability.
+A **full plugin** bundles tools and skills. A **custom MCP connection** exposes tools but does not automatically install skills from GitHub. For OpenAI distribution, Clypmint's server supplies five skills during the developer portal's Scan Tools step; installed plugins receive the reviewed version. Claude distributes the skills and MCP connection together through the Git-hosted plugin bundle. Public directory review and publication are separate from this repository's availability.
 
 ## Claude directory editing edition
 
-`plugins/clypmint-editing/` is a separate, restricted edition for deterministic edits to existing projects. It has its own OAuth audience and 20 enforced tools, with no synthetic video/image/audio generation, chat-file extraction, posting, local scripts or dynamically fetched skills. See [Clypmint Editing](https://clypmint.com/claude/editing). Repository availability is separate from directory review, approval and publication.
+`plugins/clypmint-editing/` is a separate, smaller edition for editing your own footage and the videos already in your account. It has its own sign-in and 20 tools. It does not generate video, pictures, music or voice, read files from the chat, publish posts, run scripts on your computer or fetch skills. See [Clypmint Editing](https://clypmint.com/claude/editing). Repository availability is separate from directory review, approval and publication.
 
 ## Try it
 
@@ -55,7 +59,7 @@ You can ask naturally; installed skills activate automatically when relevant. Id
 | `.agents/plugins/marketplace.json` | OpenAI marketplace catalog                                                         |
 | `.claude-plugin/marketplace.json`  | Claude marketplace catalog                                                         |
 
-All packages include editing, month-of-faceless-posts, podcast-to-Shorts and three-hook-ad workflows. The editing skill is named `edit-video` on OpenAI and `clypmint-video-editing` on Claude. The plugin identity stays `clypmint` across hosts.
+All packages include editing, step-by-step canvas editing, month-of-faceless-posts, podcast-to-Shorts and three-hook-ad workflows. The Claude plugin adds two: `copy-reference` (edit your footage the way a reference video is edited) and `post-trial-reels`. The editing skill is named `edit-video` on OpenAI and `clypmint-video-editing` on Claude. The plugin identity stays `clypmint` across hosts.
 
 ## Updates and troubleshooting
 
@@ -69,7 +73,7 @@ Use **Upload new version** on that same plugin and choose the new ZIP. The helpe
 
 For Codex, run `codex plugin marketplace upgrade clypmint`, update the installed plugin through the desktop Plugins page and start a new chat. In Claude Code, run `/plugin marketplace update clypmint` and `/plugin update clypmint@clypmint`, then start a new session.
 
-If your existing connection only exposes a few actions, use its **Refresh tools list** option and start a new chat. The current server exposes 28 tools, including `edit_video`, `create_video`, `plan_content` and `list_assets`; the posting tools appear only where posting is open on the account. Its identity-only account-linking tool is separate from `get_profile`, which reports account rights and usage. Tool refresh is separate from installing/updating the bundled skills. A missing tool is unavailable; do not assume a skill makes it callable.
+If your existing connection only exposes a few actions, use its **Refresh tools list** option and start a new chat. Look for `edit_video`, `create_video`, `get_project`, `apply_document` and `write_graphic` in the list; the posting tools appear only where posting is open on the account. Its identity-only account-linking tool is separate from `get_profile`, which reports account rights and usage. Tool refresh is separate from installing/updating the bundled skills. A missing tool is unavailable; do not assume a skill makes it callable.
 
 ## Account and publishing
 

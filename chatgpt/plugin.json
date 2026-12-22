@@ -1,6 +1,6 @@
 {
   "name": "clypmint",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Edit your footage, clip podcasts into Shorts and create videos from scripts. Review playable results, fix captions and revise selected outputs in the same project.",
   "author": {
     "name": "Clypmint",
@@ -85,8 +85,8 @@
             {
               "description": "Request a plain-language change.",
               "prompt": "Remove the first pause and make the captions smaller.",
-              "tools_triggered": "revise_video",
-              "expected_behavior": "Starts one revision with a stable operation ID; a repeated request replays the original operation. The prior video remains playable during processing."
+              "tools_triggered": "get_transcript, cut, set_captions",
+              "expected_behavior": "Reads the words, cuts the first pause and makes the captions smaller, each as a new saved version; the prior version stays restorable with restore_version."
             },
             {
               "description": "List the videos on the isolated review account and show where each one stands.",
@@ -119,7 +119,7 @@
         "demo_recording_url": "https://dshn0l6nmr40m.cloudfront.net/reviews/20261010/83aa231dec30/index.html"
       },
       "publication": {
-        "release_notes": "1.7.0: the listing is named Clypmint: AI Video Editor; a live canvas in the host: your videos, the open video with its layers and timeline, the agent working in view; point at a layer and say what to change; stop a running job with cancel_job. 1.6.1: the style cards appear only when someone asks about styles or names one, so a plain edit request goes straight to the edit; get_profile lists the account's own saved styles. 1.6.0: revise_video answers questions about a video from its real frames, switches styles, exports and shares, and says plainly what a typed change can and cannot do; montages, gameplay and videos from words go through the same editor."
+        "release_notes": "1.8.0: the packaged skills teach your own agent to edit: an idea or a script starts with start_video and is built with the canvas tools; footage comes in with edit_video and is then edited with the canvas tools; check_video before anything is called ready; Instagram trial reels and posts of a finished file (upload_for_post, or a public link) through schedule_post; API keys made from now on can post. 1.7.0: the listing is named Clypmint: AI Video Editor; a live canvas in the host: your videos, the open video with its layers and timeline, the agent working in view; point at a layer and say what to change; stop a running job with cancel_job. 1.6.1: the style cards appear only when someone asks about styles or names one, so a plain edit request goes straight to the edit; get_profile lists the account's own saved styles. 1.6.0: revise_video answers questions about a video from its real frames, switches styles, exports and shares, and says plainly what a typed change can and cannot do; montages, gameplay and videos from words go through the same editor."
       }
     }
   }

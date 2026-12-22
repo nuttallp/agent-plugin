@@ -1,8 +1,8 @@
 {
   "name": "clypmint-editing",
-  "displayName": "Clypmint Editing",
-  "version": "1.1.0",
-  "description": "Edit your Clypmint videos in Claude. Correct captions, trim footage by words, change text and framing, preview edits, and restore earlier versions.",
+  "displayName": "Clypmint Editing: AI Video Editor",
+  "version": "1.2.0",
+  "description": "Edit your own videos in Claude. Send footage by link or upload link and get it back cut, captioned and titled for Reels, TikTok, Shorts or YouTube. Then change words, graphics, sound and shape, and undo any change. It does not generate video, pictures, music or voice.",
   "author": {
     "name": "Clypmint",
     "url": "https://clypmint.com"
@@ -10,11 +10,15 @@
   "homepage": "https://clypmint.com/claude/editing",
   "keywords": [
     "video editing",
+    "AI video editor",
     "captions",
     "subtitles",
+    "reels",
+    "tiktok",
+    "shorts",
+    "talking head",
     "video trimming",
-    "video reframing",
-    "project versions"
+    "video reframing"
   ],
   "license": "MIT",
   "repository": "https://github.com/nuttallp/agent-plugin",
